@@ -274,6 +274,11 @@
 
       <div id="sheetStatus" class="status-note"></div>
     </div>
+          <div class="btn-row" style="margin-top:10px;">
+        <button class="btn btn-secondary" onclick="toggleQuestionBreakdown()">വിഭാഗം തിരിച്ച് ചോദ്യങ്ങളുടെ എണ്ണം കാണുക</button>
+      </div>
+      <div id="questionBreakdownBox" style="display:none; margin-top:12px; padding:12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; font-size:13px;"></div>
+    
 
     <div id="quizScreen" style="display:none;">
       <div class="top-bar">
@@ -581,6 +586,44 @@
       } catch (err) {
         statusEl.innerText = "പുറത്തെ ചോദ്യഫയൽ ലോഡ് ചെയ്യാനായില്ല; ആപ്പിലെ ചോദ്യങ്ങൾ ഉപയോഗിക്കുന്നു.";
       }
+    }
+        function getQuestionBreakdownHTML() {
+      const total = questionBank.length;
+      let html = `<div style="font-weight:bold; margin-bottom:8px; color:#0f172a;">ആകെ ചോദ്യങ്ങൾ: ${total}</div>`;
+
+      ["HSA", "UPSA"].forEach((examKey) => {
+        const examTotal = questionBank.filter((q) => q.exam === examKey).length;
+        html += `<div style="font-weight:bold; margin-top:8px; color:#1d4ed8;">${examKey} (${examTotal})</div>`;
+        html += `<ul style="margin:4px 0 6px 18px; padding:0; line-height:1.6;">`;
+        subCategories[examKey].forEach((subName) => {
+          const count = questionBank.filter((q) => q.sub === subName).length;
+          html += `<li>${subName}: <strong>${count}</strong></li>`;
+        });
+        html += `</ul>`;
+      });
+
+      const unmatched = questionBank.filter(
+        (q) => !subCategories.HSA.includes(q.sub) && !subCategories.UPSA.includes(q.sub)
+      ).length;
+      if (unmatched > 0) {
+        html += `<div style="color:#b45309; margin-top:6px;">മറ്റുള്ളവ / പേര് മാറിയവ: <strong>${unmatched}</strong></div>`;
+      }
+
+      return html;
+    }
+
+    function refreshQuestionBreakdown() {
+      const box = document.getElementById("questionBreakdownBox");
+      if (box) {
+        box.innerHTML = getQuestionBreakdownHTML();
+      }
+    }
+
+    function toggleQuestionBreakdown() {
+      const box = document.getElementById("questionBreakdownBox");
+      if (!box) return;
+      refreshQuestionBreakdown();
+      box.style.display = box.style.display === "none" ? "block" : "none";
     }
     
   </script>
