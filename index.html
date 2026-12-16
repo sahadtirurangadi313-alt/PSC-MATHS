@@ -70,13 +70,58 @@
       color: #ffffff;
       border-color: #0f172a;
     }
-    .meta {
+    .mock-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .mock-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+    .mock-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .mock-controls label {
+      display: block;
+      font-size: 12px;
+      font-weight: bold;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .mock-controls select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
+    }
+    .back-btn {
+      padding: 7px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
     }
     .badge {
       display: inline-block;
@@ -93,7 +138,7 @@
       font-weight: bold;
     }
     h3#qtext {
-      margin: 8px 0 14px;
+      margin: 10px 0 14px;
       font-size: 17px;
       line-height: 1.5;
     }
@@ -157,37 +202,84 @@
       font-weight: bold;
       cursor: pointer;
     }
+    .btn-mock {
+      background: #059669;
+    }
     .btn-secondary {
       background: #475569;
+    }
+    .status-note {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 10px;
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="main-tabs">
-      <button id="tab-HSA" class="main-btn active" onclick="selectExam('HSA')">HSA Maths</button>
-      <button id="tab-UPSA" class="main-btn" onclick="selectExam('UPSA')">UPSA</button>
+    <div id="menuScreen">
+      <div class="main-tabs">
+        <button id="tab-HSA" class="main-btn active" onclick="selectExam('HSA')">HSA Maths</button>
+        <button id="tab-UPSA" class="main-btn" onclick="selectExam('UPSA')">UPSA</button>
+      </div>
+
+      <div id="subLabel" class="sub-label">HSA വിഭാഗങ്ങൾ തിരഞ്ഞെടുക്കുക (3 വിഭാഗങ്ങൾ):</div>
+      <div id="subTabs" class="sub-tabs"></div>
+
+      <div class="btn-row" style="margin-bottom:16px;">
+        <button class="btn" onclick="openCategoryQuiz()">ഈ വിഭാഗത്തിലെ ചോദ്യങ്ങൾ തുടങ്ങുക</button>
+        <button class="btn btn-secondary" onclick="shuffleSubCategory()">Shuffle</button>
+      </div>
+
+      <div class="mock-box">
+        <div id="mockTitle" class="mock-title">HSA Mock Test സജ്ജീകരിക്കുക</div>
+        <div class="mock-controls">
+          <div>
+            <label for="mockCount">ചോദ്യങ്ങളുടെ എണ്ണം</label>
+            <select id="mockCount">
+              <option value="5">5 ചോദ്യങ്ങൾ</option>
+              <option value="10" selected>10 ചോദ്യങ്ങൾ</option>
+              <option value="15">15 ചോദ്യങ്ങൾ</option>
+              <option value="20">20 ചോദ്യങ്ങൾ</option>
+            </select>
+          </div>
+          <div>
+            <label for="mockOptCount">ഓപ്ഷനുകളുടെ എണ്ണം</label>
+            <select id="mockOptCount">
+              <option value="2">2 ഓപ്ഷനുകൾ</option>
+              <option value="3">3 ഓപ്ഷനുകൾ</option>
+              <option value="4" selected>4 ഓപ്ഷനുകൾ</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-mock" onclick="startMockTest()">Mock Test ആരംഭിക്കുക</button>
+      </div>
+
+      <div id="sheetStatus" class="status-note"></div>
     </div>
 
-    <div id="subLabel" class="sub-label">HSA വിഭാഗങ്ങൾ തിരഞ്ഞെടുക്കുക:</div>
-    <div id="subTabs" class="sub-tabs"></div>
+    <div id="quizScreen" style="display:none;">
+      <div class="top-bar">
+        <button class="back-btn" onclick="backToMenu()">← വിഭാഗങ്ങളിലേക്ക്</button>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span id="topic" class="badge"></span>
+          <span id="counter" class="counter"></span>
+        </div>
+      </div>
 
-    <div class="meta">
-      <div id="topic" class="badge"></div>
-      <div id="counter" class="counter"></div>
-    </div>
+      <h3 id="qtext"></h3>
+      <div id="options"></div>
+      <div id="reasonBox" class="reason-box"></div>
 
-    <h3 id="qtext"></h3>
-    <div id="options"></div>
-    <div id="reasonBox" class="reason-box"></div>
-
-    <div class="btn-row">
-      <button id="nextBtn" class="btn" onclick="nextQ()" style="display:none;">Next Question</button>
-      <button id="shuffleBtn" class="btn btn-secondary" onclick="shuffleCurrent()">Shuffle Set</button>
+      <div class="btn-row">
+        <button id="nextBtn" class="btn" onclick="nextQ()" style="display:none;">Next Question</button>
+      </div>
     </div>
   </div>
 
   <script>
+    const SHEET_CSV_URL = "";
+
     const subCategories = {
       HSA: [
         "HSA - GK & Renaissance",
@@ -208,8 +300,8 @@
       ]
     };
 
-    const questionBank = [
-      {
+    let questionBank = [
+          {
         exam: "HSA",
         sub: "HSA - GK & Renaissance",
         q: "'ആത്മവിദ്യാ സംഘം' സ്ഥാപിച്ചത് ആര്?",
@@ -447,6 +539,8 @@
     let currentSub = subCategories.HSA[0];
     let activeList = [];
     let idx = 0;
+    let score = 0;
+    let isMockMode = false;
 
     function selectExam(examName) {
       currentExam = examName;
@@ -456,10 +550,11 @@
         examName === "HSA"
           ? "HSA വിഭാഗങ്ങൾ തിരഞ്ഞെടുക്കുക (3 വിഭാഗങ്ങൾ):"
           : "UPSA വിഭാഗങ്ങൾ തിരഞ്ഞെടുക്കുക (10 വിഭാഗങ്ങൾ):";
+      document.getElementById("mockTitle").innerText =
+        (examName === "HSA" ? "HSA Maths" : "UPSA") + " Mock Test സജ്ജീകരിക്കുക";
 
       currentSub = subCategories[examName][0];
       renderSubTabs();
-      loadSubCategory(currentSub);
     }
 
     function renderSubTabs() {
@@ -473,36 +568,104 @@
         btn.onclick = () => {
           currentSub = subName;
           renderSubTabs();
-          loadSubCategory(subName);
         };
         container.appendChild(btn);
       });
     }
 
-    function loadSubCategory(subName) {
-      activeList = questionBank.filter((item) => item.sub === subName);
+    function openCategoryQuiz() {
+      isMockMode = false;
+      score = 0;
+      activeList = questionBank.filter((item) => item.sub === currentSub).map((item) => ({ ...item }));
+      if (!activeList.length) {
+        alert("ഈ വിഭാഗത്തിൽ നിലവിൽ ചോദ്യങ്ങൾ ഇല്ല.");
+        return;
+      }
       idx = 0;
+      showQuizScreen();
       renderQ();
     }
 
-    function shuffleCurrent() {
-      for (let i = activeList.length - 1; i > 0; i--) {
+    function shuffleSubCategory() {
+      isMockMode = false;
+      score = 0;
+      const list = questionBank.filter((item) => item.sub === currentSub).map((item) => ({ ...item }));
+      for (let i = list.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        const temp = activeList[i];
-        activeList[i] = activeList[j];
-        activeList[j] = temp;
+        [list[i], list[j]] = [list[j], list[i]];
       }
+      activeList = list;
+      if (!activeList.length) return;
       idx = 0;
+      showQuizScreen();
       renderQ();
+    }
+
+    function startMockTest() {
+      const desiredCount = parseInt(document.getElementById("mockCount").value, 10);
+      const desiredOpts = parseInt(document.getElementById("mockOptCount").value, 10);
+
+      let pool = questionBank.filter((item) => item.exam === currentExam);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      const selected = pool.slice(0, Math.min(desiredCount, pool.length)).map((item) => {
+        const correctText = item.opts[item.ans];
+        let trimmedOpts = item.opts.slice(0, desiredOpts);
+
+        if (!trimmedOpts.includes(correctText)) {
+          trimmedOpts[trimmedOpts.length - 1] = correctText;
+        }
+
+        const newAnsIndex = trimmedOpts.indexOf(correctText);
+        return {
+          ...item,
+          sub: (currentExam === "HSA" ? "HSA Mock Test" : "UPSA Mock Test"),
+          opts: trimmedOpts,
+          ans: newAnsIndex
+        };
+      });
+
+      if (!selected.length) {
+        alert("മോക്ക് ടെസ്റ്റിനായി ചോദ്യങ്ങൾ ലഭ്യമല്ല.");
+        return;
+      }
+
+      isMockMode = true;
+      score = 0;
+      activeList = selected;
+      idx = 0;
+      showQuizScreen();
+      renderQ();
+    }
+
+    function showQuizScreen() {
+      document.getElementById("menuScreen").style.display = "none";
+      document.getElementById("quizScreen").style.display = "block";
+    }
+
+    function backToMenu() {
+      document.getElementById("quizScreen").style.display = "none";
+      document.getElementById("menuScreen").style.display = "block";
     }
 
     function renderQ() {
-      if (!activeList.length) return;
-      const item = activeList[idx];
+      if (idx >= activeList.length) {
+        document.getElementById("qtext").innerHTML =
+          "ടെസ്റ്റ് പൂർത്തിയായി! നിങ്ങളുടെ സ്കോർ: <strong>" + score + " / " + activeList.length + "</strong>";
+        document.getElementById("options").innerHTML = "";
+        document.getElementById("reasonBox").style.display = "none";
+        document.getElementById("nextBtn").style.display = "none";
+        document.getElementById("counter").innerText = "പൂർത്തിയായി";
+        return;
+      }
 
+      const item = activeList[idx];
       document.getElementById("topic").innerText = item.sub;
       document.getElementById("counter").innerText =
-        "ചോദ്യം " + (idx + 1) + " / " + activeList.length;
+        "ചോദ്യം " + (idx + 1) + " / " + activeList.length + (isMockMode ? " • സ്കോർ: " + score : "");
       document.getElementById("qtext").innerText = (idx + 1) + ". " + item.q;
 
       const optsDiv = document.getElementById("options");
@@ -532,7 +695,9 @@
       });
 
       const isRight = chosen === item.ans;
-      if (!isRight) {
+      if (isRight) {
+        score++;
+      } else {
         btn.classList.add("wrong");
       }
 
@@ -546,12 +711,68 @@
     }
 
     function nextQ() {
-      idx = (idx + 1) % activeList.length;
+      idx++;
       renderQ();
     }
 
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], val = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { val += '"'; i++; }
+        else if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === ',' && !inQuotes) { row.push(val.trim()); val = ""; }
+        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+          if (ch === '\r' && next === '\n') i++;
+          row.push(val.trim());
+          if (row.some(cell => cell !== "")) rows.push(row);
+          row = []; val = "";
+        } else { val += ch; }
+      }
+      if (val.length || row.length) { row.push(val.trim()); rows.push(row); }
+      return rows;
+    }
+
+    async function loadFromGoogleSheet() {
+      const statusEl = document.getElementById("sheetStatus");
+      if (!SHEET_CSV_URL) {
+        statusEl.innerText = "നിലവിൽ ആപ്പിലെ ചോദ്യങ്ങളാണ് ഉപയോഗിക്കുന്നത്. Google Sheet CSV ലിങ്ക് ചേർത്താൽ ഷീറ്റിലെ ചോദ്യങ്ങളും വരും.";
+        return;
+      }
+      try {
+        statusEl.innerText = "Google Sheet-ൽ നിന്നും ചോദ്യങ്ങൾ ലോഡ് ചെയ്യുന്നു...";
+        const res = await fetch(SHEET_CSV_URL);
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+        if (rows.length > 1) {
+          const imported = [];
+          for (let r = 1; r < rows.length; r++) {
+            const [exam, sub, q, optsRaw, ansRaw, reason] = rows[r];
+            if (!exam || !sub || !q || !optsRaw) continue;
+            const opts = optsRaw.split("|").map(s => s.trim()).filter(Boolean);
+            const ansIdx = Math.max(0, (parseInt(ansRaw, 10) || 1) - 1);
+            imported.push({
+              exam: exam.trim(),
+              sub: sub.trim(),
+              q: q.trim(),
+              opts,
+              ans: ansIdx,
+              reason: (reason || "").trim()
+            });
+          }
+          if (imported.length) {
+            questionBank = imported;
+            statusEl.innerText = "Google Sheet-ൽ നിന്നും " + imported.length + " ചോദ്യങ്ങൾ ലോഡ് ചെയ്തു.";
+          }
+        }
+      } catch (err) {
+        statusEl.innerText = "Google Sheet ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല; ആപ്പിലെ ചോദ്യങ്ങൾ ഉപയോഗിക്കുന്നു.";
+      }
+    }
+
     selectExam("HSA");
+    loadFromGoogleSheet();
   </script>
 </body>
-  </html>
-
+</html>
