@@ -83,20 +83,17 @@
       color: #0f172a;
       margin-bottom: 10px;
     }
-    .mock-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .mock-top-row {
       margin-bottom: 12px;
     }
-    .mock-controls label {
+    .mock-top-row label {
       display: block;
       font-size: 12px;
       font-weight: bold;
       color: #334155;
       margin-bottom: 4px;
     }
-    .mock-controls select {
+    .mock-top-row select {
       width: 100%;
       padding: 8px;
       border-radius: 8px;
@@ -104,6 +101,32 @@
       background: #ffffff;
       font-size: 14px;
       color: #0f172a;
+    }
+    .tick-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      margin: 10px 0 14px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+    .tick-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #1e293b;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+    .tick-item input {
+      width: 16px;
+      height: 16px;
+      accent-color: #059669;
     }
     .top-bar {
       display: flex;
@@ -233,25 +256,19 @@
 
       <div class="mock-box">
         <div id="mockTitle" class="mock-title">HSA Mock Test സജ്ജീകരിക്കുക</div>
-        <div class="mock-controls">
-          <div>
-            <label for="mockCount">ചോദ്യങ്ങളുടെ എണ്ണം</label>
-            <select id="mockCount">
-              <option value="5">5 ചോദ്യങ്ങൾ</option>
-              <option value="10" selected>10 ചോദ്യങ്ങൾ</option>
-              <option value="15">15 ചോദ്യങ്ങൾ</option>
-              <option value="20">20 ചോദ്യങ്ങൾ</option>
-            </select>
-          </div>
-          <div>
-            <label for="mockOptCount">ഓപ്ഷനുകളുടെ എണ്ണം</label>
-            <select id="mockOptCount">
-              <option value="2">2 ഓപ്ഷനുകൾ</option>
-              <option value="3">3 ഓപ്ഷനുകൾ</option>
-              <option value="4" selected>4 ഓപ്ഷനുകൾ</option>
-            </select>
-          </div>
+        <div class="mock-top-row">
+          <label for="mockCount">ചോദ്യങ്ങളുടെ എണ്ണം</label>
+          <select id="mockCount">
+            <option value="5">5 ചോദ്യങ്ങൾ</option>
+            <option value="10" selected>10 ചോദ്യങ്ങൾ</option>
+            <option value="15">15 ചോദ്യങ്ങൾ</option>
+            <option value="20">20 ചോദ്യങ്ങൾ</option>
+          </select>
         </div>
+
+        <div class="sub-label" style="margin-bottom:4px;">മോക്ക് ടെസ്റ്റിനുള്ള വിഷയങ്ങൾ ടിക്ക് ചെയ്യുക:</div>
+        <div id="mockSubjectTicks" class="tick-list"></div>
+
         <button class="btn btn-mock" onclick="startMockTest()">Mock Test ആരംഭിക്കുക</button>
       </div>
 
@@ -301,7 +318,7 @@
     };
 
     let questionBank = [
-          {
+            {
         exam: "HSA",
         sub: "HSA - GK & Renaissance",
         q: "'ആത്മവിദ്യാ സംഘം' സ്ഥാപിച്ചത് ആര്?",
@@ -555,6 +572,7 @@
 
       currentSub = subCategories[examName][0];
       renderSubTabs();
+      renderMockSubjectTicks();
     }
 
     function renderSubTabs() {
@@ -570,6 +588,31 @@
           renderSubTabs();
         };
         container.appendChild(btn);
+      });
+    }
+
+    function renderMockSubjectTicks() {
+      const box = document.getElementById("mockSubjectTicks");
+      box.innerHTML = "";
+
+      subCategories[currentExam].forEach((subName, index) => {
+        const id = "mock_tick_" + index;
+        const label = document.createElement("label");
+        label.className = "tick-item";
+        label.htmlFor = id;
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.id = id;
+        cb.value = subName;
+        cb.checked = true;
+
+        const span = document.createElement("span");
+        span.innerText = subName;
+
+        label.appendChild(cb);
+        label.appendChild(span);
+        box.appendChild(label);
       });
     }
 
@@ -592,7 +635,9 @@
       const list = questionBank.filter((item) => item.sub === currentSub).map((item) => ({ ...item }));
       for (let i = list.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [list[i], list[j]] = [list[j], list[i]];
+        const temp = list[i];
+        list[i] = list[j];
+        list[j] = temp;
       }
       activeList = list;
       if (!activeList.length) return;
@@ -603,33 +648,30 @@
 
     function startMockTest() {
       const desiredCount = parseInt(document.getElementById("mockCount").value, 10);
-      const desiredOpts = parseInt(document.getElementById("mockOptCount").value, 10);
+      const checkedSubs = Array.from(
+        document.querySelectorAll("#mockSubjectTicks input[type='checkbox']:checked")
+      ).map((cb) => cb.value);
 
-      let pool = questionBank.filter((item) => item.exam === currentExam);
+      const allowedSubs = checkedSubs.length ? checkedSubs : subCategories[currentExam];
+
+      let pool = questionBank.filter(
+        (item) => item.exam === currentExam && allowedSubs.includes(item.sub)
+      );
+
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
+        const temp = pool[i];
+        pool[i] = pool[j];
+        pool[j] = temp;
       }
 
-      const selected = pool.slice(0, Math.min(desiredCount, pool.length)).map((item) => {
-        const correctText = item.opts[item.ans];
-        let trimmedOpts = item.opts.slice(0, desiredOpts);
-
-        if (!trimmedOpts.includes(correctText)) {
-          trimmedOpts[trimmedOpts.length - 1] = correctText;
-        }
-
-        const newAnsIndex = trimmedOpts.indexOf(correctText);
-        return {
-          ...item,
-          sub: (currentExam === "HSA" ? "HSA Mock Test" : "UPSA Mock Test"),
-          opts: trimmedOpts,
-          ans: newAnsIndex
-        };
-      });
+      const selected = pool.slice(0, Math.min(desiredCount, pool.length)).map((item) => ({
+        ...item,
+        sub: (currentExam === "HSA" ? "HSA Mock Test" : "UPSA Mock Test")
+      }));
 
       if (!selected.length) {
-        alert("മോക്ക് ടെസ്റ്റിനായി ചോദ്യങ്ങൾ ലഭ്യമല്ല.");
+        alert("തിരഞ്ഞെടുത്ത വിഷയങ്ങളിൽ മോക്ക് ടെസ്റ്റിനായി ചോദ്യങ്ങൾ ലഭ്യമല്ല.");
         return;
       }
 
@@ -737,7 +779,7 @@
     async function loadFromGoogleSheet() {
       const statusEl = document.getElementById("sheetStatus");
       if (!SHEET_CSV_URL) {
-        statusEl.innerText = "നിലവിൽ ആപ്പിലെ ചോദ്യങ്ങളാണ് ഉപയോഗിക്കുന്നത്. Google Sheet CSV ലിങ്ക് ചേർത്താൽ ഷീറ്റിലെ ചോദ്യങ്ങളും വരും.";
+        statusEl.innerText = "നിലവിൽ ആപ്പിലെ ചോദ്യങ്ങളാണ് ഉപയോഗിക്കുന്നത്. കൂടുതൽ ചോദ്യങ്ങൾ ചേർക്കാനായി പുതിയ സെറ്റുകൾ തയ്യാറാക്കാം.";
         return;
       }
       try {
