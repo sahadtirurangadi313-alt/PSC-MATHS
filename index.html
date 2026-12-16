@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSC Maths & UPSA Practice</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 16px; background: #f4f6f9; color: #111; }
+    .card { max-width: 640px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #e0ecff; color: #1d4ed8; font-size: 12px; font-weight: bold; margin-bottom: 10px; }
+    .opt { display: block; width: 100%; text-align: left; padding: 12px; margin: 8px 0; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; font-size: 15px; cursor: pointer; }
+    .opt.correct { background: #dcfce7; border-color: #16a34a; }
+    .opt.wrong { background: #fee2e2; border-color: #dc2626; }
+    .sol { margin-top: 14px; padding: 12px; background: #f8fafc; border-left: 4px solid #2563eb; border-radius: 6px; display: none; }
+    .btn { margin-top: 14px; padding: 10px 16px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 15px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="topic" class="badge"></div>
+    <h3 id="qtext"></h3>
+    <div id="options"></div>
+    <div id="sol" class="sol"></div>
+    <button id="nextBtn" class="btn" onclick="nextQ()" style="display:none;">Next Question</button>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        topic: "HSA Maths - Algebra",
+        q: "If x + 1/x = 3, what is the value of x^2 + 1/x^2?",
+        opts: ["5", "7", "9", "11"],
+        ans: 1,
+        sol: "Square both sides: (x + 1/x)^2 = 3^2 -> x^2 + 2 + 1/x^2 = 9 -> x^2 + 1/x^2 = 7."
+      },
+      {
+        topic: "UPSA - Basic Maths",
+        q: "What is 25% of 240?",
+        opts: ["48", "50", "60", "75"],
+        ans: 2,
+        sol: "25% = 1/4. Divide 240 by 4: 240 / 4 = 60."
+      }
+    ];
+
+    let idx = 0;
+
+    function renderQ() {
+      const item = questions[idx];
+      document.getElementById("topic").innerText = item.topic;
+      document.getElementById("qtext").innerText = (idx + 1) + ". " + item.q;
+      const optsDiv = document.getElementById("options");
+      optsDiv.innerHTML = "";
+      document.getElementById("sol").style.display = "none";
+      document.getElementById("nextBtn").style.display = "none";
+
+      item.opts.forEach((optText, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt";
+        btn.innerText = optText;
+        btn.onclick = () => checkAns(btn, i, item);
+        optsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAns(btn, chosen, item) {
+      const allBtns = document.querySelectorAll(".opt");
+      allBtns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add("correct");
+      });
+      if (chosen !== item.ans) btn.classList.add("wrong");
+
+      const solBox = document.getElementById("sol");
+      solBox.innerHTML = "<strong>Solution:</strong> " + item.sol;
+      solBox.style.display = "block";
+      document.getElementById("nextBtn").style.display = "inline-block";
+    }
+
+    function nextQ() {
+      idx = (idx + 1) % questions.length;
+      renderQ();
+    }
+
+    renderQ();
+  </script>
+</body>
+</html>
