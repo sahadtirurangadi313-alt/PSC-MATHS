@@ -7,17 +7,32 @@
   <style>
     body { font-family: Arial, sans-serif; margin: 0; padding: 16px; background: #f4f6f9; color: #111; }
     .card { max-width: 640px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #e0ecff; color: #1d4ed8; font-size: 12px; font-weight: bold; margin-bottom: 10px; }
+    .filters { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .filter-btn { padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc; color: #334155; font-size: 13px; font-weight: bold; cursor: pointer; }
+    .filter-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #e0ecff; color: #1d4ed8; font-size: 12px; font-weight: bold; }
+    .counter { font-size: 12px; color: #64748b; font-weight: bold; }
     .opt { display: block; width: 100%; text-align: left; padding: 12px; margin: 8px 0; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; font-size: 15px; cursor: pointer; }
     .opt.correct { background: #dcfce7; border-color: #16a34a; }
     .opt.wrong { background: #fee2e2; border-color: #dc2626; }
-    .sol { margin-top: 14px; padding: 12px; background: #f8fafc; border-left: 4px solid #2563eb; border-radius: 6px; display: none; }
+    .sol { margin-top: 14px; padding: 12px; background: #f8fafc; border-left: 4px solid #2563eb; border-radius: 6px; display: none; line-height: 1.5; }
     .btn { margin-top: 14px; padding: 10px 16px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 15px; cursor: pointer; }
   </style>
 </head>
 <body>
   <div class="card">
-    <div id="topic" class="badge"></div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter('All', this)">All</button>
+      <button class="filter-btn" onclick="setFilter('HSA Maths', this)">HSA Maths</button>
+      <button class="filter-btn" onclick="setFilter('UPSA', this)">UPSA</button>
+    </div>
+
+    <div class="meta">
+      <div id="topic" class="badge"></div>
+      <div id="counter" class="counter"></div>
+    </div>
+
     <h3 id="qtext"></h3>
     <div id="options"></div>
     <div id="sol" class="sol"></div>
@@ -27,6 +42,7 @@
   <script>
     const questions = [
       {
+        category: "HSA Maths",
         topic: "HSA Maths - Algebra",
         q: "If x + 1/x = 3, what is the value of x^2 + 1/x^2?",
         opts: ["5", "7", "9", "11"],
@@ -34,20 +50,54 @@
         sol: "Square both sides: (x + 1/x)^2 = 3^2 -> x^2 + 2 + 1/x^2 = 9 -> x^2 + 1/x^2 = 7."
       },
       {
+        category: "UPSA",
         topic: "UPSA - Basic Maths",
         q: "What is 25% of 240?",
         opts: ["48", "50", "60", "75"],
         ans: 2,
         sol: "25% = 1/4. Divide 240 by 4: 240 / 4 = 60."
+      },
+      {
+        category: "HSA Maths",
+        topic: "HSA Maths - Calculus",
+        q: "What is the derivative of sin(2x) with respect to x?",
+        opts: ["cos(2x)", "2cos(2x)", "-2cos(2x)", "2sin(2x)"],
+        ans: 1,
+        sol: "Using the chain rule: d/dx [sin(2x)] = cos(2x) * d/dx(2x) = 2cos(2x)."
+      },
+      {
+        category: "UPSA",
+        topic: "UPSA - Pedagogy",
+        q: "Which learning theory is primarily associated with Jean Piaget?",
+        opts: ["Operant Conditioning", "Cognitive Development", "Social Learning", "Classical Conditioning"],
+        ans: 1,
+        sol: "Jean Piaget proposed the four stages of Cognitive Development (Sensorimotor, Preoperational, Concrete Operational, Formal Operational)."
       }
     ];
 
+    let currentFilter = "All";
+    let filteredQuestions = [...questions];
     let idx = 0;
 
+    function setFilter(category, btnEl) {
+      currentFilter = category;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+
+      filteredQuestions = category === "All"
+        ? [...questions]
+        : questions.filter(item => item.category === category);
+
+      idx = 0;
+      renderQ();
+    }
+
     function renderQ() {
-      const item = questions[idx];
+      const item = filteredQuestions[idx];
       document.getElementById("topic").innerText = item.topic;
+      document.getElementById("counter").innerText = "Question " + (idx + 1) + " of " + filteredQuestions.length;
       document.getElementById("qtext").innerText = (idx + 1) + ". " + item.q;
+
       const optsDiv = document.getElementById("options");
       optsDiv.innerHTML = "";
       document.getElementById("sol").style.display = "none";
@@ -77,11 +127,12 @@
     }
 
     function nextQ() {
-      idx = (idx + 1) % questions.length;
+      idx = (idx + 1) % filteredQuestions.length;
       renderQ();
     }
 
     renderQ();
   </script>
 </body>
-</html>
+    </html>
+    
