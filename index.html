@@ -555,7 +555,34 @@
     }
 
     selectExam("HSA");
-    loadExternalQuestions();
+        async function loadExternalQuestions() {
+      const statusEl = document.getElementById("sheetStatus");
+      try {
+        statusEl.innerText = "psc-questions-bank-ൽ നിന്നും ചോദ്യങ്ങൾ ലോഡ് ചെയ്യുന്നു...";
+        const res = await fetch(EXTERNAL_QUESTIONS_URL + "?t=" + Date.now());
+        if (!res.ok) throw new Error("Network error");
+        const codeText = await res.text();
+        const loaderFn = new Function(codeText + "; return { q: window.EXTERNAL_QUESTIONS || [], t: window.QUESTION_TEMPLATES || [] };");
+        const data = loaderFn();
+        let combined = Array.isArray(data.q) ? [...data.q] : [];
+        if (Array.isArray(data.t)) {
+          data.t.forEach(tpl => {
+            if (tpl && Array.isArray(tpl.cases) && typeof tpl.build === "function") {
+              tpl.cases.forEach(c => combined.push(tpl.build(c)));
+            }
+          });
+        }
+        if (combined.length) {
+          questionBank = combined;
+          statusEl.innerText = "ചോദ്യബാങ്ക് സജ്ജമാണ് — ആകെ " + combined.length + " ചോദ്യങ്ങൾ ലോഡ് ചെയ്തു.";
+        } else {
+          statusEl.innerText = "നിലവിൽ ആപ്പിലെ ചോദ്യങ്ങളാണ് ഉപയോഗിക്കുന്നത്.";
+        }
+      } catch (err) {
+        statusEl.innerText = "പുറത്തെ ചോദ്യഫയൽ ലോഡ് ചെയ്യാനായില്ല; ആപ്പിലെ ചോദ്യങ്ങൾ ഉപയോഗിക്കുന്നു.";
+      }
+    }
+    
   </script>
 </body>
 </html>
