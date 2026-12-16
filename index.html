@@ -3,30 +3,174 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PSC Maths & UPSA Practice</title>
+  <title>PSC HSA Maths & UPSA Practice</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; padding: 16px; background: #f4f6f9; color: #111; }
-    .card { max-width: 640px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    .filters { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .filter-btn { padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc; color: #334155; font-size: 13px; font-weight: bold; cursor: pointer; }
-    .filter-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
-    .meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #e0ecff; color: #1d4ed8; font-size: 12px; font-weight: bold; }
-    .counter { font-size: 12px; color: #64748b; font-weight: bold; }
-    .opt { display: block; width: 100%; text-align: left; padding: 12px; margin: 8px 0; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; font-size: 15px; cursor: pointer; }
-    .opt.correct { background: #dcfce7; border-color: #16a34a; }
-    .opt.wrong { background: #fee2e2; border-color: #dc2626; }
-    .sol { margin-top: 14px; padding: 12px; background: #f8fafc; border-left: 4px solid #2563eb; border-radius: 6px; display: none; line-height: 1.5; }
-    .btn { margin-top: 14px; padding: 10px 16px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 15px; cursor: pointer; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 14px;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 18px;
+      border-radius: 14px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+    }
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .main-btn {
+      padding: 12px;
+      border: 2px solid #2563eb;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .main-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .sub-label {
+      font-size: 12px;
+      font-weight: bold;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .sub-btn {
+      padding: 7px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .sub-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .counter {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: bold;
+    }
+    h3#qtext {
+      margin: 8px 0 14px;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+    .opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin: 8px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 15px;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    .opt.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: bold;
+    }
+    .opt.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+      font-weight: bold;
+    }
+    .reason-box {
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: 8px;
+      display: none;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .reason-box.is-correct {
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      color: #14532d;
+    }
+    .reason-box.is-wrong {
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+      color: #7f1d1d;
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: #475569;
+    }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="filters">
-      <button class="filter-btn active" onclick="setFilter('All', this)">All</button>
-      <button class="filter-btn" onclick="setFilter('HSA Maths', this)">HSA Maths</button>
-      <button class="filter-btn" onclick="setFilter('UPSA', this)">UPSA</button>
+    <div class="main-tabs">
+      <button id="tab-HSA" class="main-btn active" onclick="selectExam('HSA')">HSA Maths</button>
+      <button id="tab-UPSA" class="main-btn" onclick="selectExam('UPSA')">UPSA</button>
     </div>
+
+    <div id="subLabel" class="sub-label">HSA വിഭാഗങ്ങൾ തിരഞ്ഞെടുക്കുക:</div>
+    <div id="subTabs" class="sub-tabs"></div>
 
     <div class="meta">
       <div id="topic" class="badge"></div>
@@ -35,72 +179,352 @@
 
     <h3 id="qtext"></h3>
     <div id="options"></div>
-    <div id="sol" class="sol"></div>
-    <button id="nextBtn" class="btn" onclick="nextQ()" style="display:none;">Next Question</button>
+    <div id="reasonBox" class="reason-box"></div>
+
+    <div class="btn-row">
+      <button id="nextBtn" class="btn" onclick="nextQ()" style="display:none;">Next Question</button>
+      <button id="shuffleBtn" class="btn btn-secondary" onclick="shuffleCurrent()">Shuffle Set</button>
+    </div>
   </div>
 
   <script>
-    const questions = [
+    const subCategories = {
+      HSA: [
+        "HSA - GK & Renaissance",
+        "HSA - Teaching Methodology",
+        "HSA - Mathematics"
+      ],
+      UPSA: [
+        "UPSA - Kerala History & Renaissance",
+        "UPSA - Indian History & Freedom",
+        "UPSA - Geography",
+        "UPSA - Constitution & Civics",
+        "UPSA - Economics & GK",
+        "UPSA - Physics & Chemistry",
+        "UPSA - Biology & Environment",
+        "UPSA - Simple Arithmetic",
+        "UPSA - Mental Ability",
+        "UPSA - Educational Psychology & Pedagogy"
+      ]
+    };
+
+    const questionBank = [
+      // ================= HSA (3 SUB-CATEGORIES) =================
       {
-        category: "HSA Maths",
-        topic: "HSA Maths - Algebra",
+        exam: "HSA",
+        sub: "HSA - GK & Renaissance",
+        q: "'ആത്മവിദ്യാ സംഘം' സ്ഥാപിച്ചത് ആര്?",
+        opts: ["ശ്രീനാരായണ ഗുരു", "വാഗ്ഭടാനന്ദൻ", "അയ്യങ്കാളി", "ചട്ടമ്പി സ്വാമികൾ"],
+        ans: 1,
+        reason: "ശരിയായ ഉത്തരം വാഗ്ഭടാനന്ദനാണ്. 1929-ൽ കോഴിക്കോട് കാരപ്പറമ്പിലാണ് അദ്ദേഹം ആത്മവിദ്യാ സംഘം സ്ഥാപിച്ചത്. തെറ്റായ ഓപ്ഷനുകളിൽ ശ്രീനാരായണ ഗുരു SNDP യോഗം, അയ്യങ്കാളി സാധുജന പരിപാലന സംഘം എന്നിവയുമായി ബന്ധപ്പെട്ടിരിക്കുന്നു."
+      },
+      {
+        exam: "HSA",
+        sub: "HSA - GK & Renaissance",
+        q: "കേരളത്തിലെ ആദ്യത്തെ സമ്പൂർണ്ണ സാക്ഷരതാ ജില്ല ഏത്?",
+        opts: ["കോഴിക്കോട്", "മലപ്പുറം", "എറണാകുളം", "കണ്ണൂർ"],
+        ans: 2,
+        reason: "1990-ൽ സമ്പൂർണ്ണ സാക്ഷരത നേടിയ കേരളത്തിലെ ആദ്യ ജില്ല എറണാകുളമാണ്. ഇന്ത്യയിലെ ആദ്യ സമ്പൂർണ്ണ സാക്ഷരതാ നഗരമെന്ന പ്രത്യേകതയും എറണാകുളത്തിനുണ്ട്."
+      },
+      {
+        exam: "HSA",
+        sub: "HSA - GK & Renaissance",
+        q: "'സമത്വ സമാജം' സ്ഥാപിച്ച സാമൂഹിക പരിഷ്കർത്താവ് ആര്?",
+        opts: ["വൈകുണ്ഠ സ്വാമികൾ", "പണ്ഡിറ്റ് കറുപ്പൻ", "കുമാരനാശാൻ", "വി.ടി. ഭട്ടതിരിപ്പാട്"],
+        ans: 0,
+        reason: "1836-ൽ വൈകുണ്ഠ സ്വാമികളാണ് സമത്വ സമാജം സ്ഥാപിച്ചത്. ജാതിഭേദത്തിനും അയിത്തത്തിനുമെതിരെ പ്രവർത്തിച്ച ആദ്യകാല നവോത്ഥാന നായകരിൽ പ്രധാനിയാണ് അദ്ദേഹം."
+      },
+
+      {
+        exam: "HSA",
+        sub: "HSA - Teaching Methodology",
+        q: "Revised Bloom's Taxonomy-യിൽ ഏറ്റവും ഉയർന്ന വൈജ്ഞാനിക തലം (Cognitive level) ഏതാണ്?",
+        opts: ["Evaluating", "Creating", "Analyzing", "Applying"],
+        ans: 1,
+        reason: "പരിഷ്കരിച്ച ബ്ലൂംസ് ടാക്സോണമിയിൽ (2001) 'Creating' ആണ് ഏറ്റവും ഉയർന്ന തലം (Remember -> Understand -> Apply -> Analyze -> Evaluate -> Create). പഴയ ടാക്സോണമിയിൽ Evaluation ആയിരുന്നു ഏറ്റവും മുകളിൽ."
+      },
+      {
+        exam: "HSA",
+        sub: "HSA - Teaching Methodology",
+        q: "സൂക്ഷ്മ അധ്യാപനത്തിന്റെ (Microteaching) സാധാരണ സമയദൈർഘ്യം എത്ര മിനിറ്റാണ്?",
+        opts: ["5 മുതൽ 10 മിനിറ്റ് വരെ", "30 മുതൽ 45 മിനിറ്റ് വരെ", "1 മണിക്കൂർ", "20 മുതൽ 25 മിനിറ്റ് വരെ"],
+        ans: 0,
+        reason: "ഒരു ചെറിയ ആശയവും ഒന്നോ രണ്ടോ അധ്യാപന നൈപുണികളും പരിശീലിക്കുന്നതിനായതിനാൽ മൈക്രോ ടീച്ചിംഗിന് സാധാരണ 5 മുതൽ 10 മിനിറ്റ് വരെയാണ് സമയം നൽകുന്നത്."
+      },
+      {
+        exam: "HSA",
+        sub: "HSA - Teaching Methodology",
+        q: "ക്ലാസ് റൂമിലെ ദൈനംദിന പ്രശ്നങ്ങൾക്ക് അധ്യാപകൻ തന്നെ നടത്തുന്ന ശാസ്ത്രീയ പഠനരീതി ഏത്?",
+        opts: ["Fundamental Research", "Action Research", "Historical Research", "Experimental Research"],
+        ans: 1,
+        reason: "അധ്യാപനവുമായി ബന്ധപ്പെട്ട പ്രായോഗിക പ്രശ്നങ്ങൾ വേഗത്തിൽ പരിഹരിക്കാൻ അധ്യാപകർ നടത്തുന്ന പഠനമാണ് Action Research (കർമ്മ ഗവേഷണം)."
+      },
+
+      {
+        exam: "HSA",
+        sub: "HSA - Mathematics",
         q: "If x + 1/x = 3, what is the value of x^2 + 1/x^2?",
         opts: ["5", "7", "9", "11"],
         ans: 1,
-        sol: "Square both sides: (x + 1/x)^2 = 3^2 -> x^2 + 2 + 1/x^2 = 9 -> x^2 + 1/x^2 = 7."
+        reason: "ഇരുവശവും വർഗ്ഗീകരിക്കുമ്പോൾ (x + 1/x)^2 = 3^2 -> x^2 + 2(x)(1/x) + 1/x^2 = 9 -> x^2 + 1/x^2 = 9 - 2 = 7. ഇവിടെ +2 ഇപ്പുറത്തേക്ക് മാറുമ്പോൾ മൈനസ് ആകുന്നതാണ് ശ്രദ്ധിക്കേണ്ടത്."
       },
       {
-        category: "UPSA",
-        topic: "UPSA - Basic Maths",
-        q: "What is 25% of 240?",
-        opts: ["48", "50", "60", "75"],
-        ans: 2,
-        sol: "25% = 1/4. Divide 240 by 4: 240 / 4 = 60."
-      },
-      {
-        category: "HSA Maths",
-        topic: "HSA Maths - Calculus",
+        exam: "HSA",
+        sub: "HSA - Mathematics",
         q: "What is the derivative of sin(2x) with respect to x?",
         opts: ["cos(2x)", "2cos(2x)", "-2cos(2x)", "2sin(2x)"],
         ans: 1,
-        sol: "Using the chain rule: d/dx [sin(2x)] = cos(2x) * d/dx(2x) = 2cos(2x)."
+        reason: "Chain rule ഉപയോഗിക്കുമ്പോൾ: d/dx [sin(2x)] = cos(2x) * d/dx(2x) = cos(2x) * 2 = 2cos(2x). ഉള്ളിലെ 2x-ന്റെ ഡെറിവേറ്റീവ് ആയ 2 കൂടി ഗുണിക്കണം."
       },
       {
-        category: "UPSA",
-        topic: "UPSA - Pedagogy",
-        q: "Which learning theory is primarily associated with Jean Piaget?",
-        opts: ["Operant Conditioning", "Cognitive Development", "Social Learning", "Classical Conditioning"],
+        exam: "HSA",
+        sub: "HSA - Mathematics",
+        q: "A 2x2 matrix [[2, 1], [5, 3]] has determinant equal to:",
+        opts: ["1", "11", "-1", "6"],
+        ans: 0,
+        reason: "Determinant = (2 * 3) - (1 * 5) = 6 - 5 = 1. മുഖ്യ വികർണ്ണത്തിലെ (principal diagonal) ഗുണനഫലത്തിൽ നിന്നും മറ്റേ വികർണ്ണത്തിലെ ഗുണനഫലം കുറയ്ക്കുകയാണ് വേണ്ടത്."
+      },
+
+      // ================= UPSA (10 SUB-CATEGORIES) =================
+      {
+        exam: "UPSA",
+        sub: "UPSA - Kerala History & Renaissance",
+        q: "അയ്യങ്കാളി 'സാധുജന പരിപാലന സംഘം' സ്ഥാപിച്ച വർഷം ഏത്?",
+        opts: ["1903", "1907", "1913", "1924"],
         ans: 1,
-        sol: "Jean Piaget proposed the four stages of Cognitive Development (Sensorimotor, Preoperational, Concrete Operational, Formal Operational)."
+        reason: "1907-ലാണ് അയ്യങ്കാളി സാധുജന പരിപാലന സംഘം സ്ഥാപിച്ചത്. (1903-ൽ SNDP യോഗവും 1924-ൽ വൈക്കം സത്യാഗ്രഹവും നടന്നു)."
+      },
+      {
+        exam: "UPSA",
+        sub: "UPSA - Kerala History & Renaissance",
+        q: "പഴശ്ശി വിപ്ലവവുമായി ബന്ധപ്പെട്ട പ്രമുഖ പോരാളി ആര്?",
+        opts: ["കൈതേരി അമ്പു", "വേലുത്തമ്പി ദളവ", "പാലിയത്ത് അച്ഛൻ", "കുഞ്ഞാലി മരക്കാർ"],
+        ans: 0,
+        reason: "കേരളവർമ്മ പഴശ്ശിരാജയുടെ സമരങ്ങളിൽ നിർണ്ണായക പങ്കുവഹിച്ച നേതാവാണ് കൈതേരി അമ്പു. വേലുത്തമ്പി ദളവയും പാലിയത്ത് അച്ഛനും കുണ്ടറ വിളംബരവുമായി ബന്ധപ്പെട്ടിരിക്കുന്നു."
+      },
+
+      {
+        exam: "UPSA",
+        sub: "UPSA - Indian History & Freedom",
+        q: "ഗാന്ധിജി ഉപ്പുസത്യാഗ്രഹം ആരംഭിച്ച വർഷം ഏത്?",
+        opts: ["1920", "1928", "1930", "1942"],
+        ans: 2,
+        reason: "1930 മാർച്ച് 12-നാണ് ഗാന്ധിജി സബർമതി ആശ്രമത്തിൽ നിന്നും ദണ്ഡി മാർച്ച് ആരംഭിച്ചത്. (1920 നിസ്സഹകരണ പ്രസ്ഥാനം, 1942 ക്വിറ്റിന്ത്യാ സമരം)."
+      },
+      {
+        exam: "UPSA",
+        sub: "UPSA - Indian History & Freedom",
+        q: "'സ്വരാജ് എന്റെ ജന്മാവകാശമാണ്, ഞാൻ അത് നേടുക തന്നെ ചെയ്യും' എന്ന് പ്രഖ്യാപിച്ചത് ആര്?",
+        opts: ["സുഭാഷ് ചന്ദ്രബോസ്", "ബാലഗംഗാധര തിലക്", "ഭഗത് സിംഗ്", "ഗോപാലകൃഷ്ണ ഗോഖലെ"],
+        ans: 1,
+        reason: "ബാലഗംഗാധര തിലകാണ് ഈ പ്രസിദ്ധമായ പ്രസ്താവന നടത്തിയത്. തീവ്രവാദ ദേശീയതയുടെ പ്രധാന വക്താവായിരുന്നു അദ്ദേഹം."
+      },
+
+      {
+        exam: "UPSA",
+        sub: "UPSA - Geography",
+        q: "കേരളത്തിൽ ഏറ്റവും കൂടുതൽ നദികൾ ഒഴുകുന്ന ജില്ല ഏത്?",
+        opts: ["ഇടുക്കി", "കണ്ണൂർ", "കാസർഗോഡ്", "തൃശ്ശൂർ"],
+        ans: 2,
+        reason: "കേരളത്തിൽ ഏറ്റവും കൂടുതൽ നദികൾ ഒഴുകുന്ന ജില്ല കാസർഗോഡാണ് (12 നദികൾ). ഏറ്റവും നീളം കൂടിയ നദി ഭാരതപ്പുഴയും (209 km) രണ്ടാമത്തേത് പെരിയാറുമാണ് (244 km എന്നത് തെറ്റാണ്; പെരിയാർ 244 km ആണ്, രണ്ടാമത്തെ നീളം കൂടിയ നദിയാണ്)."
+      },
+      {
+        exam: "UPSA",
+        sub: "UPSA - Geography",
+        q: "ഇന്ത്യയിലെ ഏറ്റവും വലിയ മരുഭൂമി ഏത്?",
+        opts: ["സഹാറ", "താർ മരുഭൂമി", "ഗോബി", "അറ്റക്കാമ"],
+        ans: 1,
+        reason: "ഇന്ത്യയുടെ വടക്കുപടിഞ്ഞാറൻ ഭാഗത്ത്, പ്രധാനമായും രാജസ്ഥാനിൽ സ്ഥിതി ചെയ്യുന്ന താർ മരുഭൂമിയാണ് ഇന്ത്യയിലെ ഏറ്റവും വലിയ മരുഭൂമി."
+      },
+
+      {
+        exam: "UPSA",
+        sub: "UPSA - Constitution & Civics",
+        q: "ഇന്ത്യൻ ഭരണഘടനയുടെ ഏത് അനുച്ഛേദമാണ് (Article) അയിത്താചരണം നിരോധിക്കുന്നത്?",
+        opts: ["Article 14", "Article 17", "Article 21", "Article 32"],
+        ans: 1,
+        reason: "അയിത്താചരണം (Abolition of Untouchability) നിരോധിക്കുന്നത് ആർട്ടിക്കിൾ 17 ആണ്. ആർട്ടിക്കിൾ 14 നിയമത്തിന് മുന്നിലെ സമത്വവും ആർട്ടിക്കിൾ 21 ജീവിക്കാനുള്ള അവകാശവും ആർട്ടിക്കിൾ 32 ഭരണഘടനാ പരിഹാരത്തിനുള്ള അവകാശവുമാണ്."
+      },
+      {
+        exam: "UPSA",
+        sub: "UPSA - Constitution & Civics",
+        q: "ഇന്ത്യൻ ഭരണഘടന നിലവിൽ വന്ന തീയതി ഏത്?",
+        opts: ["1947 ഓഗസ്റ്റ് 15", "1949 നവംബർ 26", "1950 ജനുവരി 26", "1951 ജനുവരി 26"],
+        ans: 2,
+        reason: "1950 ജനുവരി 26-നാണ് ഇന്ത്യൻ ഭരണഘടന നിലവിൽ വന്നത്. ഭരണഘടനാ നിർമ്മാണ സഭ ഇത് അംഗീകരിച്ചത് 1949 നവംബർ 26-നായിരുന്നു."
+      },
+
+      {
+        exam: "UPSA",
+        sub: "UPSA - Economics & GK",
+        q: "ഇന്ത്യയുടെ കേന്ദ്ര ബാങ്ക് ഏതാണ്?",
+        opts: ["SBI", "NABARD", "RBI", "SIDBI"],
+        ans: 2,
+        reason: "റിസർവ് ബാങ്ക് ഓഫ് ഇന്ത്യയാണ് (RBI) ഇന്ത്യയുടെ കേന്ദ്ര ബാങ്ക്. 1935 ഏപ്രിൽ 1-നാണ് RBI നിലവിൽ വന്നത്."
+      },
+      {
+        exam: "UPSA",
+        sub: "UPSA - Economics & GK",
+        q: "കറൻസി നോട്ടുകൾ അച്ചടിക്കുന്നതിനുള്ള അധികാരം ആർക്കാണ്?",
+        opts: ["കേന്ദ്ര ധനമന്ത്രി", "റിസർവ് ബാങ്ക് ഓഫ് ഇന്ത്യ", "സ്റ്റേറ്റ് ബാങ്ക് ഓഫ് ഇന്ത്യ", "നീതി ആയോഗ്"],
+        ans: 1,
+        reason: "ഇന്ത്യയിൽ ഒരു രൂപ നോട്ട് ഒഴികെയുള്ള കറൻസി നോട്ടുകൾ അച്ചടിക്കുകയും വിതരണം ചെയ്യുകയും ചെയ്യുന്നത് റിസർവ് ബാങ്ക് ഓഫ് ഇന്ത്യയാണ് (RBI)."
+      },
+
+      {
+        exam: "UPSA",
+        sub: "UPSA - Physics & Chemistry",
+        q: "പ്രകാശത്തിന്റെ പ്രവേഗം ഏറ്റവും കൂടുതൽ ഏത് മാധ്യമത്തിലാണ്?",
+        opts: ["ജലം", "ഗ്ലാസ്", "ശൂന്യത (Vacuum)", "വജ്രം"],
+        ans: 2,
+        reason: "ശൂന്യതയിലാണ് (Vacuum) പ്രകാശത്തിന് ഏറ്റവും കൂടുതൽ വേഗതയുള്ളത് (ഏകദേശം 3 × 10^8 m/s). മാധ്യമത്തിന്റെ സാന്ദ്രത കൂടുമ്പോൾ പ്രകാശത്തിന്റെ വേഗത കുറയുന്നു."
+      },
+      {
+        exam: "UPSA",
+        sub: "UPSA - Physics & Chemistry",
+        q: "ജലത്തിന്റെ രാസസൂത്രം ഏത്?",
+        opts: ["CO2", "H2O", "NaCl", "H2SO4"],
+        ans: 1,
+        reason: "രണ്ട് ഹൈഡ്രജൻ ആറ്റങ്ങളും ഒരു ഓക്സിജൻ ആറ്റവും ചേർന്നതാണ് ജലം (H2O). CO2 കാർബൺ ഡൈ ഓക്സൈഡും NaCl സോഡിയം ക്ലോറൈഡുമാണ്."
+      },
+
+      {
+        exam: "UPSA",
+        sub: "UPSA - Biology & Environment",
+        q: "സസ്യങ്ങളിൽ പ്രകാശസംശ്ലേഷണം നടക്കുന്ന കോശാംഗം ഏത്?",
+        opts: ["മൈറ്റോകോൺഡ്രിയ", "ഹരിതകം (Chloroplast)", "റൈബോസോം", "ലൈസോസോം"],
+        ans: 1,
+        reason: "സസ്യങ്ങളിലെ ഹരിതകത്തിലാണ് (Chloroplast) പ്രകാശസംശ്ലേഷണം നടക്കുന്നത്. കോശത്തിന്റെ പവർ ഹൗസ് എന്നറിയപ്പെടുന്നത് മൈറ്റോകോൺഡ്രിയയാണ്."
+      },
+      {
+        exam: "UPSA",
+        sub: "UPSA - Biology & Environment",
+        q: "വിറ്റാമിൻ C-യുടെ കുറവ് മൂലം ഉണ്ടാകുന്ന രോഗം ഏത്?",
+        opts: ["റിക്കറ്റ്സ്", "സ്കർവി", "നിശാന്ധത", "ബെറിബെറി"],
+        ans: 1,
+        reason: "വിറ്റാമിൻ C-യുടെ കുറവുകൊണ്ട് ഉണ്ടാകുന്ന രോഗമാണ് സ്കർവി (Scurvy). വിറ്റാമിൻ D കുറഞ്ഞാൽ റിക്കറ്റ്സും വിറ്റാമിൻ A കുറഞ്ഞാൽ നിശാന്ധതയും ഉണ്ടാകുന്നു."
+      },
+
+      {
+        exam: "UPSA",
+        sub: "UPSA - Simple Arithmetic",
+        q: "What is 25% of 240?",
+        opts: ["48", "50", "60", "75"],
+        ans: 2,
+        reason: "25% എന്നത് 1/4 ആണ്. 240-നെ 4 കൊണ്ട് ഹരിക്കുമ്പോൾ 240 / 4 = 60 എന്ന് ലഭിക്കുന്നു."
+      },
+      {
+        exam: "UPSA",
+        sub: "UPSA - Simple Arithmetic",
+        q: "12, 18 എന്നിവയുടെ ലസാഗു (LCM) എത്ര?",
+        opts: ["6", "24", "36", "72"],
+        ans: 2,
+        reason: "12-ന്റെ ഗുണിതങ്ങൾ: 12, 24, 36, 48...; 18-ന്റെ ഗുണിതങ്ങൾ: 18, 36, 54... രണ്ടിന്റെയും ഏറ്റവും ചെറിയ പൊതുഗുണിതം (LCM) 36 ആണ്. (ഉസാഘ / HCF ആണ് 6)."
+      },
+
+      {
+        exam: "UPSA",
+        sub: "UPSA - Mental Ability",
+        q: "2, 6, 12, 20, 30, ? — അടുത്ത സംഖ്യ ഏത്?",
+        opts: ["36", "40", "42", "48"],
+        ans: 2,
+        reason: "സംഖ്യകൾ തമ്മിലുള്ള വ്യത്യാസം ശ്രദ്ധിക്കുക: +4, +6, +8, +10, അടുത്തത് +12 ആണ്. അതിനാൽ 30 + 12 = 42."
+      },
+      {
+        exam: "UPSA",
+        sub: "UPSA - Mental Ability",
+        q: "ഒരു ക്ലോക്കിൽ 3:30 കാണിക്കുമ്പോൾ മണിക്കൂർ സൂചിക്കും മിനിറ്റ് സൂചിക്കും ഇടയിലുള്ള കോൺ എത്ര ഡിഗ്രിയാണ്?",
+        opts: ["90°", "75°", "60°", "45°"],
+        ans: 1,
+        reason: "3:30-ന് മിനിറ്റ് സൂചി 6-ലും മണിക്കൂർ സൂചി 3-നും 4-നും മധ്യത്തിലുമാണ്. ഓരോ മണിക്കൂർ ഇടവേളയും 30° വീതം ആയതിനാൽ 2.5 × 30° = 75° ലഭിക്കുന്നു."
+      },
+
+      {
+        exam: "UPSA",
+        sub: "UPSA - Educational Psychology & Pedagogy",
+        q: "വൈജ്ഞാനിക വികാസ സിദ്ധാന്തം (Cognitive Development Theory) അവതരിപ്പിച്ചത് ആര്?",
+        opts: ["ജീൻ പിയാഷെ", "വൈഗോട്സ്കി", "സ്കിന്നർ", "പാവ്ലോവ്"],
+        ans: 0,
+        reason: "കുട്ടികളുടെ വൈജ്ഞാനിക വികാസത്തിന്റെ നാല് ഘട്ടങ്ങൾ അവതരിപ്പിച്ചത് ജീൻ പിയാഷെയാണ്. സാമൂഹിക സാംസ്കാരിക സിദ്ധാന്തം വൈഗോട്സ്കിയുടേതാണ്."
+      },
+      {
+        exam: "UPSA",
+        sub: "UPSA - Educational Psychology & Pedagogy",
+        q: "പരീക്ഷണത്തിലൂടെയും നിരീക്ഷണത്തിലൂടെയും പഠനം നടക്കുന്നു എന്ന് തെളിയിച്ച 'ക്ലാസിക്കൽ കണ്ടീഷനിംഗ്' സിദ്ധാന്തത്തിന്റെ ഉപജ്ഞാതാവ് ആര്?",
+        opts: ["ഇവാൻ പാവ്ലോവ്", "തോൺഡൈക്ക്", "മാസ്ലോ", "ബ്രൂണർ"],
+        ans: 0,
+        reason: "ഇവാൻ പാവ്ലോവാണ് ക്ലാസിക്കൽ കണ്ടീഷനിംഗ് (Classical Conditioning) സിദ്ധാന്തം ആവിഷ്കരിച്ചത്. Trial and Error സിദ്ധാന്തം തോൺഡൈക്കിന്റേതാണ്."
       }
     ];
 
-    let currentFilter = "All";
-    let filteredQuestions = [...questions];
+    let currentExam = "HSA";
+    let currentSub = subCategories.HSA[0];
+    let activeList = [];
     let idx = 0;
 
-    function setFilter(category, btnEl) {
-      currentFilter = category;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btnEl.classList.add("active");
+    function selectExam(examName) {
+      currentExam = examName;
+      document.getElementById("tab-HSA").classList.toggle("active", examName === "HSA");
+      document.getElementById("tab-UPSA").classList.toggle("active", examName === "UPSA");
+      document.getElementById("subLabel").innerText =
+        examName === "HSA"
+          ? "HSA വിഭാഗങ്ങൾ തിരഞ്ഞെടുക്കുക (3 വിഭാഗങ്ങൾ):"
+          : "UPSA വിഭാഗങ്ങൾ തിരഞ്ഞെടുക്കുക (10 വിഭാഗങ്ങൾ):";
 
-      filteredQuestions = category === "All"
-        ? [...questions]
-        : questions.filter(item => item.category === category);
+      currentSub = subCategories[examName][0];
+      renderSubTabs();
+      loadSubCategory(currentSub);
+    }
 
+    function renderSubTabs() {
+      const container = document.getElementById("subTabs");
+      container.innerHTML = "";
+
+      subCategories[currentExam].forEach((subName) => {
+        const btn = document.createElement("button");
+        btn.className = "sub-btn" + (subName === currentSub ? " active" : "");
+        btn.innerText = subName;
+        btn.onclick = () => {
+          currentSub = subName;
+          renderSubTabs();
+          loadSubCategory(subName);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function loadSubCategory(subName) {
+      activeList = questionBank.filter((item) => item.sub === subName);
+      idx = 0;
+      renderQ();
+    }
+
+    function shuffleCurrent() {
+      for (let i = activeList.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [activeList[i], activeList[j]] = [activeList[j], activeList[i]];
+      }
       idx = 0;
       renderQ();
     }
 
     function renderQ() {
-      const item = filteredQuestions[idx];
-      document.getElementById("topic").innerText = item.topic;
-      document.getElementById("counter").innerText = "Question " + (idx + 1) + " of " + filteredQuestions.length;
+      if (!activeList.length) return;
+      const item = activeList[idx];
+
+      document.getElementById("topic").innerText = item.sub;
+      document.getElementById("counter").innerText =
+        "ചോദ്യം " + (idx + 1) + " / " + activeList.length;
       document.getElementById("qtext").innerText = (idx + 1) + ". " + item.q;
 
       const optsDiv = document.getElementById("options");
       optsDiv.innerHTML = "";
-      document.getElementById("sol").style.display = "none";
+
+      const reasonBox = document.getElementById("reasonBox");
+      reasonBox.style.display = "none";
+      reasonBox.className = "reason-box";
+      reasonBox.innerHTML = "";
+
       document.getElementById("nextBtn").style.display = "none";
 
       item.opts.forEach((optText, i) => {
@@ -118,21 +542,24 @@
         b.disabled = true;
         if (i === item.ans) b.classList.add("correct");
       });
-      if (chosen !== item.ans) btn.classList.add("wrong");
 
-      const solBox = document.getElementById("sol");
-      solBox.innerHTML = "<strong>Solution:</strong> " + item.sol;
-      solBox.style.display = "block";
+      const isRight = chosen === item.ans;
+      if (!isRight) {
+        btn.classList.add("wrong");
+      }
+
+      const reasonBox = document.getElementById("reasonBox");
+      reasonBox.classList.add(isRight ? "is-correct" : "is-wrong");
+      reasonBox.innerHTML =
+        "<strong>" + (isRight ? "ശരിയുത്തരം! കാരണം: " : "തെറ്റായ ഉത്തരം! കാരണം: ") + "</strong>" +
+        item.reason;
+      reasonBox.style.display = "block";
       document.getElementById("nextBtn").style.display = "inline-block";
     }
 
     function nextQ() {
-      idx = (idx + 1) % filteredQuestions.length;
+      idx = (idx + 1) % activeList.length;
       renderQ();
     }
 
-    renderQ();
-  </script>
-</body>
-    </html>
     
